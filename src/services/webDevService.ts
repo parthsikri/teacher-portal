@@ -148,7 +148,7 @@ const SEED_REWARDS: WebDevReward[] = [
   {
     id: 'REW-SWAG-PACK',
     title: 'AEW Engineering Swag & Hoodie Pack',
-    description: 'Exclusive custom embroidered Apna Engineering Wallah Developer Hoodie, mechanical keyboard accessories, and tech stickers.',
+    description: 'Exclusive custom embroidered AIW Developer Hoodie, mechanical keyboard accessories, and tech stickers.',
     type: 'swag',
     category: 'swag',
     xpThreshold: 3000,

@@ -53,7 +53,7 @@ export const ThumbnailStudio: React.FC<ThumbnailStudioProps> = ({
   );
   const [teacherRole, setTeacherRole] = useState('HOD & Expert Educator • AEW');
   const [targetTag, setTargetTag] = useState('B.Tech 2nd Year • GATE 2026 • Placements');
-  const [batchName, setBatchName] = useState('APNA ENGINEERING WALLAH');
+  const [batchName, setBatchName] = useState('AIW');
   const [theme, setTheme] = useState<ThumbnailTheme>('obsidian_gold');
   const [facultyPhotoUrl, setFacultyPhotoUrl] = useState<string | undefined>(undefined);
   const [photoPosition, setPhotoPosition] = useState<'right' | 'left'>('right');
@@ -366,7 +366,7 @@ export const ThumbnailStudio: React.FC<ThumbnailStudioProps> = ({
           teacherName: teacher?.name || teacherName,
           teacherRole: `${teacher?.subject || 'Engineering'} Lead Faculty`,
           targetTag: bulkTargetTag,
-          batchName: 'APNA ENGINEERING WALLAH',
+          batchName: 'AIW',
           theme: bulkTheme,
           facultyPhotoUrl: bulkFacultyPhotoUrl || facultyPhotoUrl,
           photoPosition: 'right',
@@ -757,7 +757,7 @@ export const ThumbnailStudio: React.FC<ThumbnailStudioProps> = ({
                     type="text"
                     value={batchName}
                     onChange={(e) => setBatchName(e.target.value)}
-                    placeholder="APNA ENGINEERING WALLAH"
+                    placeholder="AIW"
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
@@ -1016,7 +1016,7 @@ export const ThumbnailStudio: React.FC<ThumbnailStudioProps> = ({
                   teacherName: selectedBulkTeacher?.name || teacherName,
                   teacherRole: `${selectedBulkTeacher?.subject || 'Engineering'} Lead Faculty`,
                   targetTag: bulkTargetTag,
-                  batchName: 'APNA ENGINEERING WALLAH',
+                  batchName: 'AIW',
                   theme: bulkTheme,
                   facultyPhotoUrl: bulkFacultyPhotoUrl || facultyPhotoUrl,
                   photoPosition: 'right',

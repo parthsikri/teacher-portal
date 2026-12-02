@@ -59,7 +59,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
       doc.setTextColor(245, 158, 11);
       doc.setFontSize(16);
       doc.setFont('helvetica', 'bold');
-      doc.text('APNA ENGINEERING WALLAH', 148.5, 32, { align: 'center' });
+      doc.text('AIW', 148.5, 32, { align: 'center' });
 
       doc.setTextColor(148, 163, 184); // slate-400
       doc.setFontSize(10);
@@ -165,7 +165,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           <div className="text-amber-400 font-mono tracking-widest text-xs uppercase font-bold">
-            Apna Engineering Wallah
+            AIW
           </div>
           <div className="text-slate-400 text-xs tracking-wider uppercase mt-0.5">
             Engineering & Web Development Leadership Council

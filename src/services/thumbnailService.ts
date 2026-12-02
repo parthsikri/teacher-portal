@@ -15,7 +15,7 @@ export interface ThumbnailConfig {
   teacherName: string;
   teacherRole?: string;
   targetTag?: string; // e.g. "B.Tech Semester | GATE 2026 | Placements"
-  batchName?: string; // e.g. "Apna Engineering Wallah"
+  batchName?: string; // e.g. "AIW"
   theme: ThumbnailTheme;
   facultyPhotoUrl?: string;
   photoPosition?: 'right' | 'left';
@@ -287,7 +287,7 @@ export const ThumbnailService = {
 
     // Top Left: Channel / Platform Name
     ctx.save();
-    const batchName = config.batchName || 'APNA ENGINEERING WALLAH';
+    const batchName = config.batchName || 'AIW';
     ctx.font = '900 24px "Inter", "Segoe UI", sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.letterSpacing = '3px';
@@ -523,7 +523,7 @@ export const ThumbnailService = {
     ctx.save();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
     ctx.font = '600 16px "Inter", sans-serif';
-    ctx.fillText('BROADCAST 16:9 • ULTRA HD 1080P • APNA ENGINEERING WALLAH', paddingX, bottomBarY);
+    ctx.fillText('BROADCAST 16:9 • ULTRA HD 1080P • AIW', paddingX, bottomBarY);
 
     const liveBadgeX = width - paddingX - 160;
     this.drawRoundedRect(ctx, liveBadgeX, bottomBarY - 26, 160, 36, 10);

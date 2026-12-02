@@ -2074,7 +2074,7 @@ export const PrManagementSection: React.FC<PrManagementSectionProps> = ({
                     <p>This Formal Sponsorship Agreement is executed between:</p>
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
                       <div>
-                        <strong className="text-indigo-900">PARTY 1: APNA ENGINEERING WALLAH (AEW)</strong>, having operational headquarters in New Delhi, India (hereinafter referred to as the <em>"Host Organizers"</em>).
+                        <strong className="text-indigo-900">PARTY 1: AIW</strong>, having operational headquarters in New Delhi, India (hereinafter referred to as the <em>"Host Organizers"</em>).
                       </div>
                       <div>
                         <strong className="text-indigo-900">PARTY 2: {previewingMou.partnerOrganization.toUpperCase()}</strong>, represented by <strong>{previewingMou.partnerSignatory}</strong> ({previewingMou.partnerDesignation}), having offices at {previewingMou.partnerAddress || 'Registered Office'} (hereinafter referred to as the <em>"Sponsoring Partner"</em>).
@@ -2136,7 +2136,7 @@ export const PrManagementSection: React.FC<PrManagementSectionProps> = ({
                     <p>This Memorandum of Understanding (MoU) is entered between:</p>
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
                       <div>
-                        <strong className="text-indigo-900">PARTY 1: APNA ENGINEERING WALLAH (AEW)</strong>, an engineering upskilling ecosystem dedicated to hands-on practical training.
+                        <strong className="text-indigo-900">PARTY 1: AIW</strong>, an engineering upskilling ecosystem dedicated to hands-on practical training.
                       </div>
                       <div>
                         <strong className="text-indigo-900">PARTY 2: {previewingMou.societyName ? previewingMou.societyName.toUpperCase() : 'TECHNICAL SOCIETY'}</strong> of <strong>{(previewingMou.collegeName || previewingMou.partnerOrganization).toUpperCase()}</strong>, represented by <strong>{previewingMou.partnerSignatory}</strong> ({previewingMou.partnerDesignation}).
@@ -2200,7 +2200,7 @@ export const PrManagementSection: React.FC<PrManagementSectionProps> = ({
 
                   <div className="text-xs leading-relaxed space-y-2.5">
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
-                      <div><strong>Party 1:</strong> Apna Engineering Wallah (AEW)</div>
+                      <div><strong>Party 1:</strong> AIW</div>
                       <div><strong>Party 2:</strong> {previewingMou.partnerOrganization} ({previewingMou.partnerSignatory}, {previewingMou.partnerDesignation})</div>
                     </div>
 
@@ -2229,7 +2229,7 @@ export const PrManagementSection: React.FC<PrManagementSectionProps> = ({
               {/* Signatures & Seals (Shared across all templates) */}
               <div className="pt-8 border-t border-slate-300 grid grid-cols-2 gap-8 text-xs font-sans">
                 <div className="border border-dashed border-slate-300 rounded-xl p-4 text-center">
-                  <span className="text-[11px] font-bold text-slate-500 uppercase block mb-6">For Apna Engineering Wallah (AEW)</span>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase block mb-6">For AIW</span>
                   <div className="inline-block px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono font-bold rounded text-[10px] uppercase tracking-wider mb-2">
                     {previewingMou.status === 'approved' || previewingMou.status === 'signed' ? 'DIGITALLY VERIFIED & SEALED' : 'AWAITING ADMIN APPROVAL'}
                   </div>

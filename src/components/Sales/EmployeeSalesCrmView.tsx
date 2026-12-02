@@ -110,7 +110,7 @@ export const EmployeeSalesCrmView: React.FC<EmployeeSalesCrmViewProps> = ({
 
   const handleLaunchWhatsApp = (lead: SalesLead) => {
     const cleanPhone = cleanPhoneForLink(lead.phoneNumber);
-    const greeting = `Hello ${lead.name}, this is ${currentUser.name} from Apna Engineering Wallah. I am following up regarding your interest in our ${lead.programOfInterest || 'engineering courses'}. When can we connect for a quick 5-minute discussion?`;
+    const greeting = `Hello ${lead.name}, this is ${currentUser.name} from AIW. I am following up regarding your interest in our ${lead.programOfInterest || 'engineering courses'}. When can we connect for a quick 5-minute discussion?`;
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(greeting)}`, '_blank');
   };
 

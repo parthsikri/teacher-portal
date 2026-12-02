@@ -1524,7 +1524,7 @@ RETURN ONLY VALID JSON:
           'Core Mathematical Formulations & Algorithmic Invariants',
           'High-Yield Faculty Teaching Pointers & Examination Tips',
         ],
-        calloutTip: 'Apna Engineering Wallah • Faculty Solution Directory',
+        calloutTip: 'AIW • Faculty Solution Directory',
       });
 
       endDeckAnswerPointers.forEach((pSlide) => {
@@ -1892,7 +1892,7 @@ RETURN ONLY VALID JSON:
         });
 
         // Bottom Footer
-        pptSlide.addText('Apna Engineering Wallah • Faculty Lecture & Problem Repository', {
+        pptSlide.addText('AIW • Faculty Lecture & Problem Repository', {
           x: 0.8,
           y: 4.85,
           w: 8.4,
@@ -3068,7 +3068,7 @@ RETURN ONLY VALID JSON:
         doc.setTextColor(textSecondaryRGB[0], textSecondaryRGB[1], textSecondaryRGB[2]);
         doc.setFontSize(9);
         doc.setFont('helvetica', 'normal');
-        doc.text('Apna Engineering Wallah • Faculty Lecture & Problem Repository', 148.5, 185, { align: 'center' });
+        doc.text('AIW • Faculty Lecture & Problem Repository', 148.5, 185, { align: 'center' });
         return;
       }
 

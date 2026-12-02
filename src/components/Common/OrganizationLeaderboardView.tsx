@@ -117,7 +117,7 @@ export const OrganizationLeaderboardView: React.FC<OrganizationLeaderboardViewPr
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono font-bold tracking-wide">
-              <Trophy className="w-4 h-4 text-amber-400" /> APNA ENGINEERING WALLAH CHAMPIONSHIP
+              <Trophy className="w-4 h-4 text-amber-400" /> AIW CHAMPIONSHIP
             </div>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight flex items-center gap-3">
               Organization Leaderboard

@@ -256,7 +256,7 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
   });
   const [mouCustomTerms, setMouCustomTerms] = useState<string>([
     'Second Party (Partner / Sponsor) commits to the agreed deliverables and partnership terms.',
-    'Apna Engineering Wallah (AEW) shall provide official branding, stage presence, and student community outreach.',
+    'AIW shall provide official branding, stage presence, and student community outreach.',
     'Both parties agree to collaborate in good faith for event execution and student career growth.'
   ].join('\n'));
 
@@ -830,11 +830,11 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
       const topicLabel = lead.sessionTopic === 'custom_topic'
         ? (lead.customTopicName || 'Emerging Tech Masterclass')
         : lead.sessionTopic ? lead.sessionTopic.replace(/_/g, ' ').toUpperCase() : 'AI & Full-Stack Development';
-      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from Apna Engineering Wallah (AEW). We would love to collaborate with ${lead.societyName || 'your technical society'} at ${lead.collegeName || lead.organizationName} to host a free hands-on workshop on "${topicLabel}" for your engineering students. We provide senior industry mentors, live code exercises, and verified digital certificates at ₹0 cost to the college. Can we connect for a brief 5-min call to pick a suitable date?`;
+      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from AIW. We would love to collaborate with ${lead.societyName || 'your technical society'} at ${lead.collegeName || lead.organizationName} to host a free hands-on workshop on "${topicLabel}" for your engineering students. We provide senior industry mentors, live code exercises, and verified digital certificates at ₹0 cost to the college. Can we connect for a brief 5-min call to pick a suitable date?`;
     } else if (lead.leadCategory === 'hackathon_sponsor' || lead.type === 'hackathon_sponsor') {
-      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from Apna Engineering Wallah (AEW). We are hosting the flagship AEW National Hackathon 2026 (10,000+ top engineering student developers) and would love to invite ${lead.organizationName} as an official Brand & Track Sponsor. We offer dedicated problem statement tracks, keynote speaker slots, student resume access, and finale booth presence. May I share our sponsorship brochure & tier deck with you?`;
+      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from AIW. We are hosting the flagship AEW National Hackathon 2026 (10,000+ top engineering student developers) and would love to invite ${lead.organizationName} as an official Brand & Track Sponsor. We offer dedicated problem statement tracks, keynote speaker slots, student resume access, and finale booth presence. May I share our sponsorship brochure & tier deck with you?`;
     } else {
-      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from Apna Engineering Wallah (AEW). Reaching out regarding an exciting student technical partnership and strategic collaboration with ${lead.organizationName}. May I share our official partnership deck?`;
+      pitchMsg = `Hi ${lead.contactPerson}, this is ${currentUser.name} from AIW. Reaching out regarding an exciting student technical partnership and strategic collaboration with ${lead.organizationName}. May I share our official partnership deck?`;
     }
 
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(pitchMsg)}`, '_blank');
@@ -3331,7 +3331,7 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
                   </p>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
                     <div>
-                      <strong className="text-indigo-900">PARTY 1: APNA ENGINEERING WALLAH (AEW)</strong>, having its principal operational headquarters in New Delhi, India (hereinafter referred to as the <em>"Host Organizers"</em>).
+                      <strong className="text-indigo-900">PARTY 1: AIW</strong>, having its principal operational headquarters in New Delhi, India (hereinafter referred to as the <em>"Host Organizers"</em>).
                     </div>
                     <div>
                       <strong className="text-indigo-900">PARTY 2: {selectedPreviewMou.partnerOrganization.toUpperCase()}</strong>, represented by <strong>{selectedPreviewMou.partnerSignatory}</strong> ({selectedPreviewMou.partnerDesignation}), having offices at {selectedPreviewMou.partnerAddress || 'Registered Office'} (hereinafter referred to as the <em>"Sponsoring Partner"</em>).
@@ -3397,7 +3397,7 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
                   </p>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
                     <div>
-                      <strong className="text-indigo-900">PARTY 1: APNA ENGINEERING WALLAH (AEW)</strong>, an engineering education and upskilling organization dedicated to hands-on practical training.
+                      <strong className="text-indigo-900">PARTY 1: AIW</strong>, an engineering education and upskilling organization dedicated to hands-on practical training.
                     </div>
                     <div>
                       <strong className="text-indigo-900">PARTY 2: {selectedPreviewMou.societyName ? selectedPreviewMou.societyName.toUpperCase() : 'TECHNICAL SOCIETY'}</strong> of <strong>{(selectedPreviewMou.collegeName || selectedPreviewMou.partnerOrganization).toUpperCase()}</strong>, represented by <strong>{selectedPreviewMou.partnerSignatory}</strong> ({selectedPreviewMou.partnerDesignation}).
@@ -3461,7 +3461,7 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
 
                 <div className="text-xs leading-relaxed space-y-2.5">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-sans text-xs">
-                    <div><strong>Party 1:</strong> Apna Engineering Wallah (AEW)</div>
+                    <div><strong>Party 1:</strong> AIW</div>
                     <div><strong>Party 2:</strong> {selectedPreviewMou.partnerOrganization} ({selectedPreviewMou.partnerSignatory}, {selectedPreviewMou.partnerDesignation})</div>
                   </div>
 
@@ -3485,7 +3485,7 @@ export const PrInternView: React.FC<PrInternViewProps> = ({
             {/* Signatures & Verification Seal (Shared across all 3 layouts) */}
             <div className="pt-6 border-t border-slate-300 grid grid-cols-2 gap-6 text-xs font-sans">
               <div className="border border-dashed border-slate-300 rounded-xl p-4 text-center">
-                <span className="text-[10px] font-bold text-slate-500 uppercase block mb-4">For Apna Engineering Wallah (AEW)</span>
+                <span className="text-[10px] font-bold text-slate-500 uppercase block mb-4">For AIW</span>
                 <div className="inline-block px-2.5 py-0.5 rounded text-[10px] font-mono font-bold mb-2 bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {selectedPreviewMou.status === 'approved' || selectedPreviewMou.status === 'signed' ? 'DIGITALLY VERIFIED & SEALED' : 'AWAITING ADMIN APPROVAL'}
                 </div>

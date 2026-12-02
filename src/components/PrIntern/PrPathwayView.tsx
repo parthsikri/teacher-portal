@@ -49,7 +49,7 @@ export const PATHWAY_MISSIONS: PathwayMission[] = [
       'Identify the 3 key value propositions: Brand Visibility, Keynote Slots, and Direct Student Recruitment.',
       'Save your personalized outreach WhatsApp and Email templates.'
     ],
-    recommendedPitchTemplate: 'Subject: Exclusive Corporate Sponsorship & Campus Talent Partnership — AEW National Tech Summit 2026\n\nDear [Partner Name],\n\nI am writing from Apna Engineering Wallah (AEW) to invite [Company] as our official Title/Powered-By sponsor for the upcoming National Student Tech Summit & Hackathon 2026...',
+    recommendedPitchTemplate: 'Subject: Exclusive Corporate Sponsorship & Campus Talent Partnership — AIW National Tech Summit 2026\n\nDear [Partner Name],\n\nI am writing from AIW to invite [Company] as our official Title/Powered-By sponsor for the upcoming National Student Tech Summit & Hackathon 2026...',
     iconName: 'Compass'
   },
   {

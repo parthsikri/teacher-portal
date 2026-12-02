@@ -1583,7 +1583,7 @@ export const PptGenerator: React.FC<PptGeneratorProps> = ({
                   {activeSlide?.type !== 'blank_workspace' && (
                   <div className="flex items-center justify-between pt-3 border-t border-slate-800/80">
                     <div className="text-[10px] text-slate-400">
-                      Apna Engineering Wallah • Faculty Lecture & Problem Repository
+                      AIW • Faculty Lecture & Problem Repository
                     </div>
 
                     {isFullscreen && (

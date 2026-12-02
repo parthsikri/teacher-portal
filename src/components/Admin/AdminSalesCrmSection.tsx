@@ -186,7 +186,7 @@ export const AdminSalesCrmSection: React.FC<AdminSalesCrmSectionProps> = ({
   // Open WhatsApp with greeting
   const handleLaunchWhatsApp = (lead: SalesLead) => {
     const cleanPhone = cleanPhoneForLink(lead.phoneNumber);
-    const greeting = `Hello ${lead.name}, this is ${currentUser.name} from Apna Engineering Wallah regarding your inquiry for ${lead.programOfInterest || 'our engineering courses'}. When would be a good time to connect?`;
+    const greeting = `Hello ${lead.name}, this is ${currentUser.name} from AIW regarding your inquiry for ${lead.programOfInterest || 'our engineering courses'}. When would be a good time to connect?`;
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(greeting)}`, '_blank');
   };
 

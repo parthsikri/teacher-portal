@@ -708,9 +708,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-slate-900 border-b border-slate-800 z-40 px-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center font-bold text-white text-[10px]">
-            AEW
+            AIW
           </div>
-          <span className="font-semibold text-xs text-slate-200">Apna Engineering Wallah</span>
+          <span className="font-semibold text-xs text-slate-200">AIW</span>
         </div>
         <button
           onClick={() => setIsMobileOpen(!isMobileOpen)}
@@ -741,11 +741,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className="flex items-center gap-3 cursor-pointer group"
           >
             <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white text-xs shadow-md group-hover:scale-105 transition-transform shrink-0">
-              AEW
+              AIW
             </div>
             <div>
               <h1 className="font-bold text-sm text-slate-100 leading-none">
-                Apna Engg Wallah
+                AIW
               </h1>
               <p className="text-[11px] text-slate-400 mt-1">Faculty & Academic Portal</p>
             </div>

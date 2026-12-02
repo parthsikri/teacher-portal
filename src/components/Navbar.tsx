@@ -311,11 +311,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-3 cursor-pointer shrink-0 group"
         >
           <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-amber-400 flex items-center justify-center font-black text-slate-950 text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            AEW
+            AIW
           </div>
           <div className="hidden sm:block">
             <h1 className="font-black text-xs md:text-sm text-slate-100 tracking-tight flex items-center gap-1.5 leading-none">
-              Apna Engineering Wallah
+              AIW
               <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 PRO
               </span>
