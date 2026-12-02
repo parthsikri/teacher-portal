@@ -24,7 +24,7 @@ class NotificationService {
     let status: 'delivered' | 'failed' | 'simulated' = 'failed';
     let errorMessage: string | undefined;
     let messageId: string | undefined;
-    let subject = options.data?.subject || `AEW Notification: ${options.type}`;
+    let subject = options.data?.subject || `AIW Notification: ${options.type}`;
 
     try {
       const response = await fetch('/api/send-email', {

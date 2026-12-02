@@ -97,7 +97,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
   const brandHeader = `
     <div style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); padding: 24px; text-align: center; border-radius: 12px 12px 0 0;">
       <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 800; font-family: sans-serif; letter-spacing: -0.5px;">
-        🎓 AEW Academic Studio
+        🎓 AIW Academic Studio
       </h1>
       <p style="color: #c7d2fe; margin: 4px 0 0 0; font-size: 12px; font-family: sans-serif; text-transform: uppercase; letter-spacing: 1px;">
         Teacher & Operations Portal
@@ -108,7 +108,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
   const brandFooter = `
     <div style="background-color: #0f172a; padding: 20px; text-align: center; border-radius: 0 0 12px 12px; border-top: 1px solid #1e293b;">
       <p style="color: #94a3b8; font-size: 11px; margin: 0; font-family: sans-serif;">
-        This is an automated operational notification from the AEW Teacher Portal.
+        This is an automated operational notification from the AIW Teacher Portal.
       </p>
       <p style="color: #64748b; font-size: 10px; margin: 6px 0 0 0; font-family: sans-serif;">
         Strictly operational updates • No spam • Confidential
@@ -471,7 +471,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
         admin: data.adminTier ? `Operations Admin (${String(data.adminTier).replace('_', ' ').toUpperCase()})` : 'Operations Administrator',
       };
       const roleTitle = data.roleTitle || roleTitleMap[role] || 'Team Member';
-      const subject = `🎉 Welcome to AEW Academic Operations! Your Account Credentials (${data.name || 'Team Member'})`;
+      const subject = `🎉 Welcome to AIW Academic Operations! Your Account Credentials (${data.name || 'Team Member'})`;
 
       let roleSpecificGuidance = '';
       if (role === 'teacher') {
@@ -519,7 +519,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
             🎉 Official Onboarding & Welcome Dispatch
           </div>
           <div style="color: #ffffff; font-size: 16px; font-weight: 800; margin-top: 4px;">
-            Welcome to the AEW Team, ${data.name || 'Team Member'}!
+            Welcome to the AIW Team, ${data.name || 'Team Member'}!
           </div>
         </div>
 
@@ -527,7 +527,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
           Hello <strong>${data.name || 'Team Member'}</strong>,
         </p>
         <p style="color: #cbd5e1; line-height: 1.6;">
-          We are thrilled to welcome you to <strong>AEW Academic Studio & Operations</strong>! Your official team profile has been provisioned as <strong>${roleTitle}</strong> in the <strong>${data.department || 'Academic Operations'}</strong> department.
+          We are thrilled to welcome you to <strong>AIW Academic Studio & Operations</strong>! Your official team profile has been provisioned as <strong>${roleTitle}</strong> in the <strong>${data.department || 'Academic Operations'}</strong> department.
         </p>
 
         <!-- CREDENTIAL CARD -->
@@ -537,7 +537,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
               🔑 Official Portal Credentials
             </span>
             <span style="font-size: 11px; font-weight: 700; color: #94a3b8; font-family: monospace;">
-              ${data.employeeId || 'AEW-STAFF'}
+              ${data.employeeId || 'AIW-STAFF'}
             </span>
           </div>
 
@@ -551,7 +551,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
             <tr>
               <td style="padding: 8px 0; color: #94a3b8; font-size: 12px;">Employee ID:</td>
               <td style="padding: 8px 0; color: #f8fafc; font-weight: 700; font-family: monospace;">
-                ${data.employeeId || 'AEW-STAFF'}
+                ${data.employeeId || 'AIW-STAFF'}
               </td>
             </tr>
             <tr>
@@ -621,7 +621,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
     }
 
     case 'test_dispatch': {
-      const subject = `✅ AEW Portal Email Verification: Delivery Successful!`;
+      const subject = `✅ AIW Portal Email Verification: Delivery Successful!`;
       const html = wrapContent(
         `
         <div style="background-color: #064e3b; border: 1px solid #059669; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
@@ -666,7 +666,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
           <table style="width: 100%; border-collapse: collapse; font-size: 12px; color: #cbd5e1;">
             <tr>
               <td style="padding: 4px 0; color: #64748b; width: 110px;">Project:</td>
-              <td style="padding: 4px 0; font-weight: 600; color: #f1f5f9;">${data.projectName || data.projectId || 'AEW Platform'}</td>
+              <td style="padding: 4px 0; font-weight: 600; color: #f1f5f9;">${data.projectName || data.projectId || 'AIW Platform'}</td>
             </tr>
             <tr>
               <td style="padding: 4px 0; color: #64748b;">Priority:</td>
@@ -702,7 +702,7 @@ function buildEmailTemplate(type: NotificationEventType, data: Record<string, an
     }
 
     default: {
-      const subject = `AEW Portal Operational Notification: ${type}`;
+      const subject = `AIW Portal Operational Notification: ${type}`;
       const html = wrapContent(`<p>New update in Teacher Portal regarding your academic activities.</p>`);
       return { subject, html };
     }
@@ -757,7 +757,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const activeSmtpPass = (bodyConfig.smtpPass ? String(bodyConfig.smtpPass).trim().replace(/\s+/g, '') : SMTP_PASS);
   const activeSmtpHost = (bodyConfig.smtpHost || SMTP_HOST || 'smtp.gmail.com').trim();
   const activeSmtpPort = parseInt(bodyConfig.smtpPort || SMTP_PORT || '465', 10);
-  const activeSenderName = (bodyConfig.senderName || 'AEW Academic Operations').replace(/["\r\n]/g, '').trim();
+  const activeSenderName = (bodyConfig.senderName || 'AIW Academic Operations').replace(/["\r\n]/g, '').trim();
   const activeSmtpFrom = `"${activeSenderName}" <${activeSmtpUser}>`;
   const activeResendKey = (bodyConfig.resendApiKey || RESEND_API_KEY).trim();
   const activeResendFrom = (bodyConfig.fromEmail || RESEND_FROM_EMAIL).trim();

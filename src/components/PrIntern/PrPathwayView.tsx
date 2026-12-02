@@ -260,7 +260,7 @@ export const PATHWAY_MISSIONS: PathwayMission[] = [
     deliverablePrompt: 'Summarize your overall PR achievements and total revenue generated for AEW.',
     guidelines: [
       'Permanent executive ambassador status.',
-      'Featured on the AEW Portal Hall of Fame leaderboard.',
+      'Featured on the AIW Portal Hall of Fame leaderboard.',
       'Direct recommendation from AEW founders for future career opportunities.'
     ],
     iconName: 'Crown'

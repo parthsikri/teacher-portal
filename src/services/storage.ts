@@ -3327,9 +3327,16 @@ export const StorageService = {
   getEmailConfig(): EmailConfig {
     try {
       const stored = localStorage.getItem(EMAIL_CONFIG_KEY);
-      return stored ? JSON.parse(stored) : { provider: 'smtp', smtpHost: 'smtp.gmail.com', smtpPort: 465, senderName: 'AEW Academic Operations' };
+      if (stored) {
+        const parsed = JSON.parse(stored) as EmailConfig;
+        if (parsed.senderName === 'AEW Academic Operations') {
+          parsed.senderName = 'AIW Academic Operations';
+        }
+        return parsed;
+      }
+      return { provider: 'smtp', smtpHost: 'smtp.gmail.com', smtpPort: 465, senderName: 'AIW Academic Operations' };
     } catch {
-      return { provider: 'smtp', smtpHost: 'smtp.gmail.com', smtpPort: 465, senderName: 'AEW Academic Operations' };
+      return { provider: 'smtp', smtpHost: 'smtp.gmail.com', smtpPort: 465, senderName: 'AIW Academic Operations' };
     }
   },
 

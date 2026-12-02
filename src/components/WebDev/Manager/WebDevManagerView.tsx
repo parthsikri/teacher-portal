@@ -738,7 +738,7 @@ export const WebDevManagerView: React.FC<WebDevManagerViewProps> = ({
 
   const handleCopyDevCredentials = () => {
     if (!createdDevSuccess) return;
-    const text = `AEW Portal Login Credentials:
+    const text = `AIW Portal Login Credentials:
 Name: ${createdDevSuccess.name}
 Role: ${createdDevSuccess.role.toUpperCase()} (${createdDevSuccess.webDevTitle || createdDevSuccess.department})
 Employee ID: ${createdDevSuccess.teacherId}

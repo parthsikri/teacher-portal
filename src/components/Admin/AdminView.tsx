@@ -3921,7 +3921,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
         const handleCopyUserCredentials = (u: User) => {
           const readablePassword = StorageService.getReadablePassword(u);
           
-          const text = `AEW Portal Login Credentials:
+          const text = `AIW Portal Login Credentials:
 Name: ${u.name}
 Role: ${u.role.toUpperCase()} (${u.department})
 Employee ID: ${u.teacherId}

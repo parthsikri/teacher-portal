@@ -457,7 +457,7 @@ export const OnboardEmployeeModal: React.FC<OnboardEmployeeModalProps> = ({
   const handleCopyCredentials = () => {
     if (!createdUserSuccess) return;
     const readablePass = StorageService.getReadablePassword(createdUserSuccess);
-    const text = `AEW Portal Login Credentials:
+    const text = `AIW Portal Login Credentials:
 Name: ${createdUserSuccess.name}
 Role: ${createdUserSuccess.role.toUpperCase()} (${createdUserSuccess.department})
 Employee ID: ${createdUserSuccess.teacherId}

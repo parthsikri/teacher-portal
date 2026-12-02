@@ -24,7 +24,7 @@ export const EmailSettingsModal: React.FC<EmailSettingsModalProps> = ({ onClose,
   const [smtpPass, setSmtpPass] = useState(currentConfig.smtpPass || '');
   const [smtpHost, setSmtpHost] = useState(currentConfig.smtpHost || 'smtp.gmail.com');
   const [smtpPort, setSmtpPort] = useState<number>(currentConfig.smtpPort || 465);
-  const [senderName, setSenderName] = useState(currentConfig.senderName || 'AEW Academic Operations');
+  const [senderName, setSenderName] = useState(currentConfig.senderName || 'AIW Academic Operations');
   const [resendApiKey, setResendApiKey] = useState(currentConfig.resendApiKey || '');
   const [showAdvancedSmtp, setShowAdvancedSmtp] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -60,7 +60,7 @@ export const EmailSettingsModal: React.FC<EmailSettingsModalProps> = ({ onClose,
       smtpPass: cleanPass,
       smtpHost: smtpHost.trim() || 'smtp.gmail.com',
       smtpPort: Number(smtpPort) || 465,
-      senderName: senderName.trim() || 'AEW Academic Operations',
+      senderName: senderName.trim() || 'AIW Academic Operations',
       resendApiKey: resendApiKey.trim(),
       updatedAt: new Date().toISOString(),
     };
@@ -428,7 +428,7 @@ export const EmailSettingsModal: React.FC<EmailSettingsModalProps> = ({ onClose,
                         type="text"
                         value={senderName}
                         onChange={(e) => setSenderName(e.target.value)}
-                        placeholder="AEW Academic Operations"
+                        placeholder="AIW Academic Operations"
                         className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
                       />
                     </div>
@@ -477,7 +477,7 @@ export const EmailSettingsModal: React.FC<EmailSettingsModalProps> = ({ onClose,
                       type="text"
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      placeholder="AEW Academic Operations"
+                      placeholder="AIW Academic Operations"
                       className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
                     />
                   </div>
