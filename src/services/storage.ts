@@ -1978,6 +1978,8 @@ export const StorageService = {
     title: string;
     referenceUrl: string;
     notes?: string;
+    assignedTeacherIds?: string[];
+    resourceType?: SubjectReference['resourceType'];
   }): SubjectReference {
     const refs = this.getSubjectReferences();
     const cleanSubject = ref.subjectName.trim();
@@ -2001,13 +2003,20 @@ export const StorageService = {
       );
     }
 
+    const existingRef = existingIndex !== -1 ? refs[existingIndex] : undefined;
+    const normalizedTeacherIds = Array.isArray(ref.assignedTeacherIds)
+      ? Array.from(new Set(ref.assignedTeacherIds.map((id) => id.trim().toUpperCase()).filter(Boolean)))
+      : existingRef?.assignedTeacherIds;
+
     const updatedRef: SubjectReference = {
-      id: existingIndex !== -1 ? refs[existingIndex].id : (ref.id || `sref-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`),
+      id: existingRef ? existingRef.id : (ref.id || `sref-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`),
       subjectName: cleanSubject,
       department: cleanDept,
       title: cleanTitle,
       referenceUrl: ref.referenceUrl.trim(),
       notes: ref.notes?.trim() || undefined,
+      assignedTeacherIds: normalizedTeacherIds,
+      resourceType: ref.resourceType || existingRef?.resourceType || 'pyq',
       updatedAt: new Date().toISOString(),
     };
 
@@ -2032,7 +2041,7 @@ export const StorageService = {
    * Matches canonical subject names (e.g. "DSA" -> "Data Structures & Algorithms")
    * with department compatibility checking.
    */
-  getReferencesForSubject(subjectName: string, department?: string): SubjectReference[] {
+  getReferencesForSubject(subjectName: string, department?: string, teacherId?: string): SubjectReference[] {
     if (!subjectName) return [];
     const canonicalTarget = toCanonicalSubject(subjectName);
     const normTargetSubj = canonicalTarget
@@ -2041,7 +2050,11 @@ export const StorageService = {
       .replace(/[^a-z0-9]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    const refs = this.getSubjectReferences();
+    const normTeacherId = teacherId ? teacherId.trim().toUpperCase() : '';
+    const refs = this.getSubjectReferences().filter((r) => {
+      if (!normTeacherId) return true;
+      return Array.isArray(r.assignedTeacherIds) && r.assignedTeacherIds.some((id) => id.trim().toUpperCase() === normTeacherId);
+    });
 
     const areDeptsCompatible = (d1?: string, d2?: string): boolean => {
       if (!d1 || !d2) return true;
@@ -2155,19 +2168,21 @@ export const StorageService = {
    * - If more than 1 subject is assigned, returns all resources of both (all) assigned subjects.
    * Strictly scopes to assigned subjects so faculty aren't polluted with unassigned departmental materials.
    */
+  /**
+   * Returns ONLY PYQs and study resources explicitly assigned by Admin to this teacher's teacherId.
+   * Random subject or departmental resources are never exposed unless explicitly granted.
+   */
   getAllReferencesForTeacher(
-    teacher: { subject?: string; department?: string; subjects?: string[] },
+    teacher: { teacherId?: string; subject?: string; department?: string; subjects?: string[] },
     assignedTopics?: Array<{ subject?: string; topicTitle?: string }>
   ): SubjectReference[] {
-    const assignedSubjects = this.getTeacherAssignedSubjects(teacher, assignedTopics);
-    const seenIds = new Set<string>();
-    const result: SubjectReference[] = [];
+    const normTeacherId = (teacher?.teacherId || '').trim().toUpperCase();
+    if (!normTeacherId) return [];
 
-    // Identify primary canonical subject(s)
+    const allRefs = this.getSubjectReferences();
     const primaryCanonicalSet = new Set<string>();
     if (teacher?.subject) {
-      const parts = teacher.subject.split(/[,/|;]/).map((s) => s.trim()).filter(Boolean);
-      parts.forEach((p) => {
+      teacher.subject.split(/[,/|;]/).map((s) => s.trim()).filter(Boolean).forEach((p) => {
         const c = toCanonicalSubject(p);
         if (c) primaryCanonicalSet.add(c.toLowerCase());
       });
@@ -2179,45 +2194,27 @@ export const StorageService = {
       });
     }
 
-    // For EACH assigned subject, retrieve all its curriculum references
-    for (const subj of assignedSubjects) {
-      const isPrimary = primaryCanonicalSet.has(subj.toLowerCase());
-      const subjectMatches = this.getReferencesForSubject(subj, teacher?.department);
+    const result: SubjectReference[] = [];
+    for (const ref of allRefs) {
+      const isExplicitlyAssigned =
+        Array.isArray(ref.assignedTeacherIds) &&
+        ref.assignedTeacherIds.some((id) => id.trim().toUpperCase() === normTeacherId);
 
-      // Collect any topic titles assigned to this subject
+      if (!isExplicitlyAssigned) continue;
+
+      const canonicalSubj = toCanonicalSubject(ref.subjectName || 'General');
+      const isPrimary = primaryCanonicalSet.has(canonicalSubj.toLowerCase());
       const linkedTopics = (assignedTopics || []).filter(
-        (t) => t.subject && toCanonicalSubject(t.subject).toLowerCase() === subj.toLowerCase()
+        (t) => t.subject && toCanonicalSubject(t.subject).toLowerCase() === canonicalSubj.toLowerCase()
       );
       const linkedTopicTitles = linkedTopics.map((t) => t.topicTitle).filter(Boolean).join(', ');
 
-      for (const m of subjectMatches) {
-        if (!seenIds.has(m.id)) {
-          seenIds.add(m.id);
-          result.push({
-            ...m,
-            subjectName: subj, // Display canonical subject name
-            scope: isPrimary ? 'primary_subject' : 'assigned_topic',
-            assignedTopicTitle: linkedTopicTitles || m.assignedTopicTitle,
-          });
-        }
-      }
-    }
-
-    // Fallback: if teacher has no subjects assigned at all, show departmental resources
-    if (assignedSubjects.length === 0) {
-      const allRefs = this.getSubjectReferences();
-      const normTeacherDept = (teacher?.department || '').trim().toLowerCase();
-      for (const r of allRefs) {
-        const normRefDept = (r.department || '').trim().toLowerCase();
-        const isDeptMatch = normTeacherDept && (normRefDept.includes(normTeacherDept) || normTeacherDept.includes(normRefDept));
-        if (isDeptMatch && !seenIds.has(r.id)) {
-          seenIds.add(r.id);
-          result.push({
-            ...r,
-            scope: 'departmental',
-          });
-        }
-      }
+      result.push({
+        ...ref,
+        subjectName: canonicalSubj || ref.subjectName,
+        scope: isPrimary ? 'primary_subject' : 'assigned_topic',
+        assignedTopicTitle: linkedTopicTitles || ref.assignedTopicTitle,
+      });
     }
 
     return result;

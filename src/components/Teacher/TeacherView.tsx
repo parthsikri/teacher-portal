@@ -176,21 +176,14 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     return StorageService.getAllReferencesForTeacher(teacher, assignedTopics);
   }, [teacher, assignedTopics, refreshKey]);
 
-  const allPortalSubjectReferences = useMemo(() => {
-    void refreshKey;
-    return StorageService.getAllPortalSubjectReferences();
-  }, [refreshKey]);
-
   // List of all assigned subjects across primary subject & assigned topics (canonical names)
   const teacherAssignedSubjects = useMemo(() => {
     return StorageService.getTeacherAssignedSubjects(teacher, assignedTopics);
   }, [teacher, assignedTopics]);
 
-  // Filtered Study Resources
+  // Filtered Study Resources (strictly scoped to PYQs & resources explicitly assigned to this teacher)
   const filteredStudyResources = useMemo(() => {
-    let list = resourceScopeFilter === 'institutional'
-      ? allPortalSubjectReferences
-      : teacherSubjectReferences;
+    let list = teacherSubjectReferences;
 
     // Scope filter
     if (resourceScopeFilter === 'primary') {
@@ -230,7 +223,6 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     resourceTypeFilter,
     resourceSearchQuery,
     teacherSubjectReferences,
-    allPortalSubjectReferences,
     teacher.subject,
   ]);
 
@@ -2310,7 +2302,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
           {/* COURSE REFERENCE NOTES BANNER FOR ACTIVE SUBJECT */}
           {(() => {
             const activeSubjRefs = selectedSubjectSyllabus && selectedSubjectSyllabus !== 'all'
-              ? StorageService.getReferencesForSubject(selectedSubjectSyllabus, teacher.department)
+              ? StorageService.getReferencesForSubject(selectedSubjectSyllabus, teacher.department, teacher.teacherId)
               : teacherSubjectReferences;
             if (!activeSubjRefs || activeSubjRefs.length === 0) return null;
             return (
@@ -3343,12 +3335,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                 <div className="text-lg font-black text-emerald-400">{teacherAssignedSubjects.length}</div>
               </div>
               <div className="px-3 py-2 bg-slate-950/80 border border-slate-800 rounded-xl text-center">
-                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Assigned Materials</div>
+                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Assigned PYQs &amp; Resources</div>
                 <div className="text-lg font-black text-indigo-400">{teacherSubjectReferences.length}</div>
-              </div>
-              <div className="px-3 py-2 bg-slate-950/80 border border-slate-800 rounded-xl text-center">
-                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Portal Catalog</div>
-                <div className="text-lg font-black text-slate-300">{allPortalSubjectReferences.length}</div>
               </div>
             </div>
           </div>
@@ -3465,38 +3453,12 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                       </span>
                     </div>
                     <div className="text-[10px] text-slate-400">
-                      Subject-specific study resources
+                      Assigned PYQs &amp; resources
                     </div>
                   </div>
                 </button>
               );
             })}
-
-            {/* Institutional Catalog Tab */}
-            <button
-              onClick={() => {
-                setResourceScopeFilter('institutional');
-                setResourceSubjectFilter('all');
-              }}
-              className={`px-4 py-3 rounded-xl border text-left transition-all flex items-center gap-2.5 ml-auto ${
-                resourceScopeFilter === 'institutional'
-                  ? 'bg-purple-600/20 border-purple-500 shadow-md shadow-purple-500/10 ring-1 ring-purple-500/30'
-                  : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/90'
-              }`}
-            >
-              <span className="text-base">🏛️</span>
-              <div>
-                <div className="text-xs font-bold text-slate-200 flex items-center gap-2">
-                  Institutional Catalog
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300">
-                    {allPortalSubjectReferences.length}
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400">
-                  Explore all university resources
-                </div>
-              </div>
-            </button>
           </div>
 
           {/* Search, Filter & Controls Bar */}
@@ -3531,10 +3493,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="all">Filter: All Subjects</option>
-                  {(resourceScopeFilter === 'institutional' 
-                    ? Array.from(new Set(allPortalSubjectReferences.map(r => r.subjectName)))
-                    : teacherAssignedSubjects
-                  ).map((subj) => (
+                  {teacherAssignedSubjects.map((subj) => (
                     <option key={subj} value={subj}>
                       {subj}
                     </option>
@@ -3548,6 +3507,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="all">All Resource Types</option>
+                  <option value="pyq">📝 PYQs (Previous Year Questions)</option>
                   <option value="drive_folder">📁 Master Drive Folders</option>
                   <option value="textbook">📖 Textbooks</option>
                   <option value="question_bank">📝 Question Banks</option>
@@ -3613,19 +3573,6 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   </button>
                 );
               })}
-              <button
-                onClick={() => {
-                  setResourceScopeFilter('institutional');
-                  setResourceSubjectFilter('all');
-                }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                  resourceScopeFilter === 'institutional'
-                    ? 'bg-purple-600 text-white font-semibold shadow-sm'
-                    : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'
-                }`}
-              >
-                🏛️ Institutional Catalog ({allPortalSubjectReferences.length})
-              </button>
               <div className="ml-auto text-[11px] text-slate-400">
                 Showing <span className="text-slate-200 font-bold">{filteredStudyResources.length}</span> matching materials
               </div>
@@ -3722,6 +3669,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                                 {/* Type Icon Badge */}
                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold bg-indigo-950/60 text-indigo-300 border border-indigo-800/40">
+                                  {ref.resourceType === 'pyq' && '📝 PYQ'}
                                   {ref.resourceType === 'textbook' && '📖 Book'}
                                   {ref.resourceType === 'drive_folder' && '📁 Drive'}
                                   {ref.resourceType === 'question_bank' && '📝 PYQ Bank'}

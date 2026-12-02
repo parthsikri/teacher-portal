@@ -372,6 +372,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [refTitle, setRefTitle] = useState('Master Subject Syllabus & Standard Reference Notes');
   const [refUrl, setRefUrl] = useState('');
   const [refNotes, setRefNotes] = useState('');
+  const [refResourceType, setRefResourceType] = useState<NonNullable<SubjectReference['resourceType']>>('pyq');
+  const [refAssignedTeacherIds, setRefAssignedTeacherIds] = useState<string[]>([]);
   const [adminResourceDeptFilter, setAdminResourceDeptFilter] = useState<string>('all');
 
   // Canonical departments across the institution
@@ -738,6 +740,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
       setRefTitle(existingRef.title);
       setRefUrl(existingRef.referenceUrl);
       setRefNotes(existingRef.notes || '');
+      setRefResourceType(existingRef.resourceType || 'pyq');
+      setRefAssignedTeacherIds(existingRef.assignedTeacherIds ? [...existingRef.assignedTeacherIds] : []);
     } else {
       setEditingRefId(null);
       const defaultDept = canonicalDepartments[0] || 'General';
@@ -751,14 +755,16 @@ export const AdminView: React.FC<AdminViewProps> = ({
       setIsCustomSubject(false);
       setCustomSubjectInput('');
 
-      setRefTitle('Master Subject Syllabus & Standard Reference Notes');
+      setRefTitle('Previous Year Questions (PYQ) Bank');
       setRefUrl('');
       setRefNotes('');
+      setRefResourceType('pyq');
+      setRefAssignedTeacherIds([]);
     }
     setShowSubjectRefModal(true);
   };
 
-  // Admin Adds/Updates Subject-Level Reference Material
+  // Admin Adds/Updates Subject-Level Reference Material / PYQ with explicit teacher access
   const handleSubjectRefSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const resolvedDept = isCustomDept ? customDeptInput.trim() : (refDepartment === 'custom' ? customDeptInput.trim() : refDepartment.trim());
@@ -777,9 +783,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
       id: editingRefId || undefined,
       subjectName: resolvedSubject,
       department: resolvedDept || 'General',
-      title: refTitle.trim() || 'Master Subject Reference Material',
+      title: refTitle.trim() || 'PYQ & Reference Material',
       referenceUrl: refUrl.trim(),
       notes: refNotes.trim() || undefined,
+      resourceType: refResourceType,
+      assignedTeacherIds: refAssignedTeacherIds,
     });
 
     setShowSubjectRefModal(false);
@@ -787,6 +795,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
     setRefSubjectName('');
     setRefUrl('');
     setRefNotes('');
+    setRefAssignedTeacherIds([]);
     refreshState();
   };
 
@@ -4712,10 +4721,10 @@ Portal URL: ${window.location.origin}`;
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl md:text-2xl font-black text-slate-100 tracking-tight flex items-center gap-2">
-                <BookMarked className="w-5 h-5 text-emerald-400" /> Whole-Subject Reference Materials ({subjectReferences.length})
+                <BookMarked className="w-5 h-5 text-emerald-400" /> PYQs &amp; Reference Materials Access Control ({subjectReferences.length})
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Attach Google Drive folders, syllabus outlines, and textbook links to whole subjects for all faculty members.
+                Assign specific PYQ banks and study materials to selected teachers. Teachers only see PYQs/resources explicitly granted to them.
               </p>
             </div>
 
@@ -4797,6 +4806,44 @@ Portal URL: ${window.location.origin}`;
                         "{sref.notes}"
                       </div>
                     )}
+
+                    {/* Teacher Access Summary */}
+                    <div className={`p-2.5 rounded-xl border text-[11px] space-y-1 ${
+                      sref.assignedTeacherIds && sref.assignedTeacherIds.length > 0
+                        ? 'bg-indigo-950/30 border-indigo-500/30'
+                        : 'bg-amber-950/20 border-amber-500/30'
+                    }`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-200">
+                          {sref.assignedTeacherIds && sref.assignedTeacherIds.length > 0
+                            ? `🔒 Access Granted (${sref.assignedTeacherIds.length})`
+                            : '⚠️ No Teachers Assigned'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenSubjectRefModal(sref)}
+                          className="text-[10px] font-bold text-indigo-300 hover:text-indigo-200 underline cursor-pointer"
+                        >
+                          Manage Access
+                        </button>
+                      </div>
+                      {sref.assignedTeacherIds && sref.assignedTeacherIds.length > 0 ? (
+                        <div className="flex flex-wrap gap-1">
+                          {sref.assignedTeacherIds.map((tid) => {
+                            const matched = teachers.find((t) => t.teacherId.toUpperCase() === tid.toUpperCase());
+                            return (
+                              <span key={tid} className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-indigo-200">
+                                {matched ? `${matched.name} (${tid})` : tid}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-amber-300">
+                          Hidden from all teachers until you grant access.
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="pt-2 border-t border-slate-900">
@@ -7193,17 +7240,136 @@ Portal URL: ${window.location.origin}`;
                 )}
               </div>
 
+              {/* Resource Type */}
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1">Resource Type *</label>
+                <select
+                  value={refResourceType}
+                  onChange={(e) => setRefResourceType(e.target.value as NonNullable<SubjectReference['resourceType']>)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500 font-semibold cursor-pointer"
+                >
+                  <option value="pyq">📝 Previous Year Questions (PYQ Bank)</option>
+                  <option value="question_bank">📚 Question Bank</option>
+                  <option value="notes">📄 Lecture Notes / Handouts</option>
+                  <option value="syllabus">📋 Syllabus &amp; Guidelines</option>
+                  <option value="textbook">📖 Standard Textbook</option>
+                  <option value="drive_folder">📁 Master Drive Folder</option>
+                  <option value="lab_manual">🔬 Lab Manual</option>
+                </select>
+              </div>
+
               {/* Resource Title */}
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Resource Title *</label>
+                <label className="block text-slate-300 font-semibold mb-1">PYQ / Resource Title *</label>
                 <input
                   type="text"
-                  placeholder="e.g. Master Course Syllabus, Standard Textbook & Notes"
+                  placeholder="e.g. GATE / End-Term PYQs (2019–2025) - Unit 1 & 2"
                   value={refTitle}
                   onChange={(e) => setRefTitle(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-slate-100 focus:outline-none focus:border-emerald-500"
                   required
                 />
+              </div>
+
+              {/* Teacher Access Control */}
+              <div className="p-3.5 rounded-2xl bg-slate-950 border border-indigo-500/30 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="block text-slate-200 font-bold text-xs">
+                      Grant Access to Specific Teachers *
+                    </label>
+                    <p className="text-[10px] text-slate-400">
+                      Only selected teachers will see this PYQ/resource in their portal.
+                    </p>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                    {refAssignedTeacherIds.length} Selected
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const activeSubj = (isCustomSubject ? customSubjectInput : refSubjectName).trim().toLowerCase();
+                      const matching = teachers
+                        .filter((t) => !t.isOffboarded)
+                        .filter((t) => {
+                          const tSubjs = StorageService.getTeacherAssignedSubjects(t).map((s) => s.toLowerCase());
+                          return activeSubj && tSubjs.some((s) => s.includes(activeSubj) || activeSubj.includes(s));
+                        })
+                        .map((t) => t.teacherId);
+                      setRefAssignedTeacherIds(matching);
+                    }}
+                    className="px-2 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold cursor-pointer"
+                  >
+                    Match Subject Teachers
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRefAssignedTeacherIds(teachers.filter((t) => !t.isOffboarded).map((t) => t.teacherId))}
+                    className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold cursor-pointer"
+                  >
+                    Select All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRefAssignedTeacherIds([])}
+                    className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px] font-semibold cursor-pointer"
+                  >
+                    Clear All
+                  </button>
+                </div>
+
+                <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                  {teachers.filter((t) => !t.isOffboarded).length === 0 ? (
+                    <div className="text-[11px] text-slate-500 italic py-2 text-center">
+                      No active teachers found in roster.
+                    </div>
+                  ) : (
+                    teachers
+                      .filter((t) => !t.isOffboarded)
+                      .map((t) => {
+                        const checked = refAssignedTeacherIds.some(
+                          (id) => id.toUpperCase() === t.teacherId.toUpperCase()
+                        );
+                        return (
+                          <label
+                            key={t.id}
+                            className={`flex items-center justify-between gap-2 p-2 rounded-xl border cursor-pointer transition-colors ${
+                              checked
+                                ? 'bg-indigo-600/15 border-indigo-500/50 text-slate-100'
+                                : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:border-slate-700'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => {
+                                  setRefAssignedTeacherIds((prev) =>
+                                    checked
+                                      ? prev.filter((id) => id.toUpperCase() !== t.teacherId.toUpperCase())
+                                      : [...prev, t.teacherId]
+                                  );
+                                }}
+                                className="rounded text-indigo-500 focus:ring-0"
+                              />
+                              <div className="min-w-0">
+                                <div className="font-bold text-[11px] truncate">{t.name}</div>
+                                <div className="text-[10px] text-slate-400 truncate">
+                                  {t.subject || t.department}
+                                </div>
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-mono text-indigo-300 shrink-0">
+                              {t.teacherId}
+                            </span>
+                          </label>
+                        );
+                      })
+                  )}
+                </div>
               </div>
 
               {/* URL */}
